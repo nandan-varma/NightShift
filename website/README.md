@@ -16,16 +16,14 @@ npm run build   # outputs to dist/
 npm run preview # serve the production build locally
 ```
 
-## Deploy to Vercel
+## Deploy to Cloudflare Workers
 
-No config needed — Vercel auto-detects Astro's static output. From this directory:
+Static assets-only Worker `twilight-site` at https://twilight.nandan.fyi. From this directory:
 
 ```sh
-npx vercel
-npx vercel --prod
+npm run build
+npm run deploy   # runs cf deploy
 ```
-
-Or connect the repo in the Vercel dashboard and set the project root to `website/`.
 
 ## Before going live
 

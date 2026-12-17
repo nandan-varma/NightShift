@@ -2,6 +2,8 @@
 
 macOS 14+ menu bar app, Swift 5.0, no external dependencies. Read `ASC.md` before touching App Store Connect work (listing, builds, rejections); `ROADMAP.md` is the release checklist.
 
+The marketing, privacy, support, and terms site lives in `website/` (Astro static site deployed as the `twilight-site` Cloudflare Worker at twilight.nandan.fyi).
+
 ## Build & test
 
 No shared scheme is checked in; use Xcode, or:

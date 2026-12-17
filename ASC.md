@@ -62,10 +62,9 @@ Everything needed to work with this app's App Store Connect listing without re-d
 ## Website / domain
 
 - Marketing site source: `website/` (Astro + Tailwind v4, static output).
-- Vercel project: `nightshift` (`prj_V458rQWCtlnEVEqdGef49m06NzZL`, team `nandanvarmas-projects`, org `team_Gu5E9rhAOm9aCnHbK1lCf9jA`). `.vercel/project.json` in `website/` links to it.
-- Deploy: `cd website && vercel --prod`. Auto-aliases to `twilight.nandan.fyi` (already configured in Vercel/DNS as of 2026-08-06).
-- `nightshift.nandan.fyi` still resolves to the same deployment (old alias, not removed) but nothing in ASC references it anymore — don't reintroduce it into metadata.
-- No hardcoded domain strings anywhere in `website/src` — the site itself is domain-agnostic, so a future domain change is Vercel-alias-only, no code change needed.
+- Deployed as the assets-only Cloudflare Worker `twilight-site` at `https://twilight.nandan.fyi` (`website/cloudflare.config.ts` holds the name and domain; `site` in `website/astro.config.mjs` is `https://twilight.nandan.fyi`).
+- Deploy: `cd website && npm run deploy` (`cf deploy`). `npm run build` builds the static site.
+- `nightshift.nandan.fyi` redirects to `twilight.nandan.fyi` via a Cloudflare zone redirect, not site code; nothing in ASC references it anymore — don't reintroduce it into metadata.
 - `website/src/pages/index.astro` has a `#` placeholder where the Mac App Store link goes — replace with `https://apps.apple.com/app/id6796829257` once the app is actually live on the Store.
 
 ## Signing identities (local keychain, this machine)
