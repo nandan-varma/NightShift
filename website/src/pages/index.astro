@@ -1,6 +1,8 @@
 ---
 import Layout from "../layouts/Layout.astro";
 
+const appStoreUrl = "https://apps.apple.com/app/id6796829257";
+
 const features = [
   {
     title: "Sunrise & sunset, automatically",
@@ -132,7 +134,7 @@ const features = [
 		<p class="mx-auto mt-3 max-w-md text-slate-400">Available on the Mac App Store for macOS 14 Sonoma and later.</p>
 		<div class="mt-8 flex justify-center">
 			<a
-				href="#"
+				href={appStoreUrl}
 				class="rounded-full bg-white px-8 py-3.5 text-sm font-semibold text-night-950 transition hover:bg-slate-200"
 			>
 				Download on the Mac App Store
