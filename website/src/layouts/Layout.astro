@@ -6,10 +6,35 @@ import Footer from "../components/Footer.astro";
 interface Props {
   title: string;
   description: string;
+  noindex?: boolean;
 }
 
-const { title, description } = Astro.props;
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const { title, description, noindex = false } = Astro.props;
+const site = Astro.site ?? new URL("https://twilight.nandan.fyi");
+const canonicalURL = new URL(Astro.url.pathname, site);
+const ogImage = new URL("/og-icon.png", site);
+const author = { "@type": "Person", name: "Nandan Varma", url: "https://www.nandan.fyi" };
+const structuredData =
+  Astro.url.pathname === "/"
+    ? {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        name: "Twilight",
+        description,
+        url: canonicalURL,
+        applicationCategory: "UtilitiesApplication",
+        operatingSystem: "macOS",
+        author,
+      }
+    : {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        name: title,
+        description,
+        url: canonicalURL,
+        author,
+        isPartOf: { "@type": "WebSite", name: "Twilight", url: site },
+      };
 ---
 
 <html lang="en">
@@ -20,12 +45,18 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
-		<link rel="canonical" href={canonicalURL} />
+		{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalURL} />}
+		<meta property="og:site_name" content="Twilight" />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
-		<meta property="og:image" content={new URL("/og-icon.png", Astro.site)} />
+		<meta property="og:image" content={ogImage} />
 		<meta property="og:url" content={canonicalURL} />
 		<meta property="og:type" content="website" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImage} />
+		{!noindex && <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
 		<meta name="theme-color" content="#0a0f2c" />
 		<title>{title}</title>
 	</head>
